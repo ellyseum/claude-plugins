@@ -28,46 +28,6 @@
       "source": "./plugins/claude-vault"
     },
     {
-      "name": "claude-notifications",
-      "description": "Sounds, OS notifications, and task timing for Claude Code",
-      "version": "1.0.0",
-      "author": {
-        "name": "Ellyseum",
-        "email": "jocelyn@ellyseum.dev"
-      },
-      "source": "./plugins/claude-notifications"
-    },
-    {
-      "name": "claude-browser",
-      "description": "Control your real browser from Claude - navigate, click, type, screenshot",
-      "version": "1.0.0",
-      "author": {
-        "name": "Ellyseum",
-        "email": "jocelyn@ellyseum.dev"
-      },
-      "source": "./plugins/claude-browser"
-    },
-    {
-      "name": "claude-discipline",
-      "description": "AI accountability system - track mistakes, deliver consequences, reward good behavior",
-      "version": "1.0.0",
-      "author": {
-        "name": "Ellyseum",
-        "email": "jocelyn@ellyseum.dev"
-      },
-      "source": "./plugins/claude-discipline"
-    },
-    {
-      "name": "claude-continue",
-      "description": "Auto-continue Claude until task completion - self-perpetuating agent loop",
-      "version": "1.0.0",
-      "author": {
-        "name": "Ellyseum",
-        "email": "jocelyn@ellyseum.dev"
-      },
-      "source": "./plugins/claude-continue"
-    },
-    {
       "name": "claude-brain-surgery",
       "description": "Externalize Claude's auto-memory into your project directory — git-committable, portable, collaboratively editable",
       "version": "1.0.0",
@@ -76,16 +36,6 @@
         "email": "jocelyn@ellyseum.dev"
       },
       "source": "./plugins/claude-brain-surgery"
-    },
-    {
-      "name": "claude-claudorepo",
-      "description": "Fleet-wide multi-repo coordination — manage claudorepos with /claudo commands",
-      "version": "1.0.0",
-      "author": {
-        "name": "Ellyseum",
-        "email": "jocelyn@ellyseum.dev"
-      },
-      "source": "./plugins/claude-claudorepo"
     }
   ]
 }
