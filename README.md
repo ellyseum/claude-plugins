@@ -1,10 +1,10 @@
 # Ellyseum Claude Code Plugins
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-blueviolet)](https://docs.anthropic.com/en/docs/claude-code)
-[![Platform](https://img.shields.io/badge/platform-WSL%20|%20macOS%20|%20Linux-lightgrey)]()
+[![sync-plugins](https://github.com/ellyseum/claude-plugins/actions/workflows/sync-plugins.yml/badge.svg)](https://github.com/ellyseum/claude-plugins/actions/workflows/sync-plugins.yml)
+[![quality](https://github.com/ellyseum/claude-plugins/actions/workflows/quality.yml/badge.svg)](https://github.com/ellyseum/claude-plugins/actions/workflows/quality.yml)
+[![License: MIT](https://img.shields.io/github/license/ellyseum/claude-plugins)](LICENSE)
 
-A curated collection of Claude Code plugins by [Ellyseum](https://ellyseum.dev).
+A Claude Code plugin marketplace by [Ellyseum](https://ellyseum.dev). Each plugin lives in its own repository and is pinned here as a git submodule; a nightly workflow advances the pins.
 
 ## Installation
 
@@ -15,10 +15,7 @@ claude plugin marketplace add ellyseum/claude-plugins
 # Install individual plugins
 claude plugin install claude-vision
 claude plugin install claude-vault
-claude plugin install claude-notifications
-claude plugin install claude-browser
-claude plugin install claude-discipline
-claude plugin install claude-continue
+claude plugin install claude-brain-surgery
 ```
 
 ## Plugins
@@ -48,52 +45,23 @@ Secure secrets handling for Claude Code — run API calls without exposing keys 
 
 ---
 
-### claude-notifications
+### claude-brain-surgery
 
-[![GitHub](https://img.shields.io/badge/repo-claude--notifications-181717?logo=github)](https://github.com/ellyseum/claude-notifications)
+[![GitHub](https://img.shields.io/badge/repo-claude--brain--surgery-181717?logo=github)](https://github.com/ellyseum/claude-brain-surgery)
 
-Sounds, OS notifications, and task timing for Claude Code.
+Externalizes Claude's auto-memory into your project directory, so it is git-committable, portable and collaboratively editable.
 
-**Skills:**
-- `/play` — Play chiptune jingles via system speaker
-- `/add-sound` — Add custom sounds to the jingle library
-- `/notify` — Show OS-level notifications (dialog or toast)
-- `/timer-config` — Configure duration-based actions
+## Layout
 
----
-
-### claude-browser
-
-[![GitHub](https://img.shields.io/badge/repo-claude--browser-181717?logo=github)](https://github.com/ellyseum/claude-browser)
-
-Control your real browser from Claude — navigate, click, type, screenshot via Chrome extension.
-
-**Skills:**
-- `/browser` — Control your real browser with your cookies and sessions
-
----
-
-### claude-discipline
-
-[![GitHub](https://img.shields.io/badge/repo-claude--discipline-181717?logo=github)](https://github.com/ellyseum/claude-discipline)
-
-AI accountability system — track mistakes, deliver consequences, reward good behavior.
-
-**Skills:**
-- `/discipline` — View/manage the accountability ledger
-- `/discipline-setup` — Configure punishment mode (cookies, timeout, spankings, custom)
-
----
-
-### claude-continue
-
-[![GitHub](https://img.shields.io/badge/repo-claude--continue-181717?logo=github)](https://github.com/ellyseum/claude-continue)
-
-Auto-continue mode for autonomous task completion.
-
-**Skills:**
-- `/continue` — Toggle auto-continue mode (keeps working until task is done)
+| Path | Contents |
+|------|----------|
+| `.claude-plugin/marketplace.json` | Marketplace manifest listing the plugins |
+| `plugins/<name>` | One git submodule per plugin |
+| `.github/workflows/sync-plugins.yml` | Nightly submodule update, commits advanced pins to `main` |
+| `.github/workflows/quality.yml` | actionlint and manifest validation |
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
+
+By [Ellyseum](https://github.com/ellyseum). This repository does not accept outside contributions; issues are welcome.

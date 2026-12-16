@@ -1,4 +1,4 @@
-name: Sync Plugins
+name: sync-plugins
 
 on:
   schedule:
@@ -7,6 +7,13 @@ on:
   workflow_dispatch:
     # Allow manual trigger
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -14,7 +21,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           fetch-depth: 0
@@ -26,12 +33,12 @@ jobs:
         id: changes
         run: |
           if git diff --quiet; then
-            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             # Get list of changed submodules
             CHANGED=$(git diff --name-only | grep plugins/ | xargs -I {} basename {} | sort -u | tr '\n' ', ' | sed 's/,$//')
-            echo "submodules=$CHANGED" >> $GITHUB_OUTPUT
+            echo "submodules=$CHANGED" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit and push
