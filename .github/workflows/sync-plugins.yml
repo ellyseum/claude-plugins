@@ -33,12 +33,12 @@ jobs:
         id: changes
         run: |
           if git diff --quiet; then
-            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             # Get list of changed submodules
             CHANGED=$(git diff --name-only | grep plugins/ | xargs -I {} basename {} | sort -u | tr '\n' ', ' | sed 's/,$//')
-            echo "submodules=$CHANGED" >> $GITHUB_OUTPUT
+            echo "submodules=$CHANGED" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit and push
